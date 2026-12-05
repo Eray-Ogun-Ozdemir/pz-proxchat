@@ -1,0 +1,5 @@
+name=PZ Prox Chat (Discord)
+id=PZProxChat
+description=Oyuncu konumlarini Discord yakinlik sohbeti botu icin bir dosyaya yazar. Sadece sunucu tarafinda calisir.
+modversion=0.1.0
+versionMin=42.0.0

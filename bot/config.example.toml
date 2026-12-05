@@ -1,0 +1,32 @@
+# Bu dosyayı config.toml olarak kopyala ve doldur. config.toml git'e gönderilmez.
+
+[discord]
+# Discord Developer Portal > Bot > Token. İstersen bunun yerine DISCORD_TOKEN ortam değişkenini kullan.
+token = "BURAYA_BOT_TOKEN"
+# Discord sunucunun ID'si (Geliştirici Modu açıkken sunucuya sağ tık > ID'yi Kopyala)
+guild_id = 0
+
+# Bot bu kategoriyi ve kanalları yoksa kendisi oluşturur.
+category_name = "Yakınlık Sohbeti"
+lobby_channel_name = "🧟 Lobi"
+lonely_channel_name = "🔇 Yalnız"
+group_channel_prefix = "📍 Grup"
+# Boşalan grup kanallarından kaçı silinmeden bekletilsin (sık aç/sil yapmamak için)
+spare_channels = 1
+links_file = "data/links.json"
+
+[game]
+# Lua modunun yazdığı dosya. Windows'ta da ~ kullanıcı klasörüdür.
+positions_file = "~/Zomboid/Lua/pzproxchat_positions.json"
+# Dosya bu kadar saniye güncellenmezse oyun kapalı sayılır, herkes lobiye döner.
+stale_seconds = 10
+
+[proximity]
+# Bu mesafe (kare/tile) içindekiler aynı kanala girer.
+join_distance = 20
+# Aynı kanaldakiler bu mesafeyi aşınca ayrılır (sınırda gidip gelmeyi önler).
+leave_distance = 26
+# Her kat farkı kaç kare sayılsın (8 = farklı kattakiler zor duyar).
+floor_penalty = 8
+# Kaç saniyede bir kontrol edilsin.
+update_interval_seconds = 2
