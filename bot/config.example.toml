@@ -3,30 +3,39 @@
 [discord]
 # Discord Developer Portal > Bot > Token. İstersen bunun yerine DISCORD_TOKEN ortam değişkenini kullan.
 token = "BURAYA_BOT_TOKEN"
-# Discord sunucunun ID'si (Geliştirici Modu açıkken sunucuya sağ tık > ID'yi Kopyala)
-guild_id = 0
+# Sunucu kayıtları (kurulum, relay anahtar özetleri, /bagla eşlemeleri)
+data_file = "data/guilds.json"
 
-# Bot bu kategoriyi ve kanalları yoksa kendisi oluşturur.
+[api]
+# Relay'lerin konum gönderdiği HTTP API.
+enabled = true
+host = "0.0.0.0"
+# PORT ortam değişkeni varsa o kullanılır (çoğu barındırma hizmeti verir).
+port = 8080
+# Relay'lerin bağlanacağı herkese açık adres; /kurulum mesajında gösterilir.
+# Bir ters vekil (Caddy, nginx) ya da barındırma hizmeti ile https sağla.
+public_url = "https://pz.ornek.com"
+
+[channels]
+# Bot her sunucuda bu kategoriyi ve kanalları yoksa kendisi oluşturur.
 category_name = "Yakınlık Sohbeti"
 lobby_channel_name = "🧟 Lobi"
 lonely_channel_name = "🔇 Yalnız"
 group_channel_prefix = "📍 Grup"
 # Boşalan grup kanallarından kaçı silinmeden bekletilsin (sık aç/sil yapmamak için)
 spare_channels = 1
-links_file = "data/links.json"
-
-[game]
-# Lua modunun yazdığı dosya. Windows'ta da ~ kullanıcı klasörüdür.
-positions_file = "~/Zomboid/Lua/pzproxchat_positions.json"
-# Dosya bu kadar saniye güncellenmezse oyun kapalı sayılır, herkes lobiye döner.
-stale_seconds = 10
 
 [proximity]
-# Bu mesafe (kare/tile) içindekiler aynı kanala girer.
+# Varsayılanlar; her sunucu /ayar komutuyla kendisininkini değiştirebilir.
 join_distance = 20
-# Aynı kanaldakiler bu mesafeyi aşınca ayrılır (sınırda gidip gelmeyi önler).
 leave_distance = 26
-# Her kat farkı kaç kare sayılsın (8 = farklı kattakiler zor duyar).
 floor_penalty = 8
-# Kaç saniyede bir kontrol edilsin.
+# Relay'den bu kadar saniye veri gelmezse oyun kapalı sayılır, herkes lobiye döner.
+stale_seconds = 10
 update_interval_seconds = 2
+
+# İsteğe bağlı: bot oyunla AYNI bilgisayarda çalışıyorsa bu sunucu relay
+# olmadan konum dosyasını doğrudan okur. Birden fazla [[local]] eklenebilir.
+# [[local]]
+# guild_id = 123456789012345678
+# positions_file = "~/Zomboid/Lua/pzproxchat_positions.json"

@@ -1,0 +1,56 @@
+[h1]PZ Prox Chat: Discord Yakınlık Sohbeti[/h1]
+
+Project Zomboid'de yanındaki oyuncuyla Discord'da konuş, uzaklaşınca ayrı kanala geç.
+
+Bu mod oyuncuların oyundaki konumlarını sunucuda bir dosyaya yazar. Küçük bir relay programı bu konumları PZ Prox Chat Discord botuna gönderir, bot da oyuncuları ses kanallarına otomatik olarak taşır:
+
+[list]
+[*][b]Yan yana olanlar[/b] aynı ses kanalına girer (Grup 1, Grup 2...)
+[*][b]Zincirleme gruplama:[/b] A, B'ye yakın ve B de C'ye yakınsa üçü aynı kanalda olur
+[*][b]Uzaklaşınca[/b] kendi kanalına ayrılırsın. Yakında kimse yoksa susturulmuş Yalnız kanalına geçersin
+[*][b]Ölünce[/b] Yalnız kanalına düşersin
+[*][b]Kat farkı[/b] da hesaba katılır. Farklı kattakiler zor duyar
+[*]Sınırda durunca kanallar arasında gidip gelmezsin. Varsayılan olarak girmek için 20, ayrılmak için 26 kare; sunucu yöneticisi değiştirebilir
+[/list]
+
+[h2]Kurulum[/h2]
+[b]1. Discord sunucusu (yönetici)[/b]
+[olist]
+[*]Botu sunucuna ekle: [url=https://discord.com/oauth2/authorize?client_id=1578951609029763234&permissions=286262288&scope=bot+applications.commands]PZ Prox Chat davet bağlantısı[/url]
+[*]Discord'da [b]/kurulum[/b] yaz. Bot ses kanallarını oluşturur ve sana özel bir relay anahtarı verir.
+[/olist]
+
+[b]2. Oyunu açan kişi[/b]
+[olist]
+[*]Moda abone ol ve Host > Manage Settings > Mods bölümünden ekle. Sunucu ayarlarında oyunun kendi VOIP'ini kapat.
+[*][url=https://github.com/Eray-Ogun-Ozdemir/pz-proxchat/blob/main/relay/pzproxchat_relay.py]Relay programını[/url] indir. Python 3 yeterli, başka kurulum gerekmez.
+[*]Oyunu açtığın bilgisayarda relay'i /kurulum'un gösterdiği komutla çalıştır. Oyun açıkken relay de açık kalmalı.
+[/olist]
+
+[b]3. Oyuncular[/b]
+[olist]
+[*]Moda abone ol. Abone olmasan da sunucuya girerken oyun modu kendisi indirir.
+[*]Discord'da bir kez [b]/bagla oyun_adin[/b] yaz, sonra Lobi ses kanalına gir. Gerisini bot halleder.
+[/olist]
+
+[h2]Bilmen gerekenler[/h2]
+[list]
+[*]Mod tek başına ses aktarmaz. Discord botu ve relay olmadan sadece bir konum dosyası yazar.
+[*]Mod sadece sunucu tarafında çalışır, oyunun dosyalarını değiştirmez. Saniyede bir küçük bir dosya yazar, etkisi çok azdır.
+[*]Relay, oyunun çalıştığı bilgisayarda çalışmalıdır. Kendi bilgisayarında açtığın co-op sunucuda çalışır; kendi makinendeki dedicated sunucuda da çalışması beklenir ama henüz denenmedi. Dosyalarına erişemediğin kiralık sunucularda (Shockbyte vb.) şu an çalışmaz.
+[*]Relay sadece oyuncu adlarını, konumlarını ve ölü olup olmadıklarını gönderir.
+[*]Discord botları kişi başına ses seviyesi ayarlayamaz. Ses yavaş yavaş kısılmaz, "aynı kanal veya ayrı kanal" şeklinde çalışır.
+[*]Proje test aşamasında. Kaynak kodu: [url=https://github.com/Eray-Ogun-Ozdemir/pz-proxchat]GitHub[/url]
+[/list]
+
+[h2]Komutlar[/h2]
+[b]/bagla[/b], [b]/coz[/b], [b]/durum[/b] (herkes) - [b]/kurulum[/b], [b]/ayar[/b], [b]/anahtar_yenile[/b], [b]/yonetici_bagla[/b] (yönetici)
+
+[hr][/hr]
+
+[h1]English[/h1]
+Talk on Discord with players who are near you in-game. Walk away and you are moved to another channel.
+
+This server-side mod writes player positions to a file. A small relay program sends them to the PZ Prox Chat Discord bot, which moves players between voice channels: nearby players share a channel, isolated or dead players go to a muted channel, and players who are not in-game wait in the lobby. Grouping is chained, accounts for floor differences and avoids flapping at the edge.
+
+Setup: invite the bot, run [b]/kurulum[/b] in Discord, run the relay on the machine hosting the game, and have players use [b]/bagla[/b]. The relay must run on the hosting machine, so rented servers without file access are not supported yet. Disable in-game VOIP. Build 42 multiplayer only. Work in progress.
