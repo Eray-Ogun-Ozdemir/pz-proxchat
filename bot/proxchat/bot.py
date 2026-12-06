@@ -54,6 +54,10 @@ class ProxChatBot(discord.Client):
         await self._ensure_channels(guild)
         if not self.loop_task.is_running():
             self.loop_task.start()
+        log.info(
+            "Hazır: '%s' sunucusunda '%s' kategorisi. Konum dosyası: %s",
+            guild.name, self.cfg.category_name, self.cfg.positions_file,
+        )
 
     async def _safe_tick(self) -> None:
         try:
