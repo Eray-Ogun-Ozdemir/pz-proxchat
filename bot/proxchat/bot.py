@@ -277,6 +277,11 @@ class ProxChatBot(discord.Client):
             parts = [f"✅ **{self.cfg.category_name}** kategorisi ve kanallar hazır."]
             if guild.id in self.local_files:
                 parts.append("Bu sunucu yerel konum dosyasını kullanıyor, relay gerekmez.")
+            elif not self.cfg.api_enabled:
+                parts.append(
+                    "⚠️ Bu bot şu an sadece sahibinin bilgisayarında açılan oyunla çalışıyor; "
+                    "relay kabul etmiyor. Bu sunucuda konum gelmeyeceği için kimse taşınmaz."
+                )
             elif self.store.has_key(guild.id):
                 parts.append("Bu sunucunun zaten bir relay anahtarı var. Kaybettiysen `/anahtar_yenile` kullan.")
             else:

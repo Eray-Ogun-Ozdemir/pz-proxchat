@@ -22,7 +22,27 @@ Project Zomboid (Build 42) oyuncularını oyundaki konumlarına göre Discord se
 
 Steam Workshop: <https://steamcommunity.com/sharedfiles/filedetails/?id=3851733261>
 
-## Sunucu sahipleri için kullanım
+## Arkadaşlarla oynarken (şu anki kurulum)
+
+Bot, oyunu host eden kişinin bilgisayarında oyunla birlikte çalışır ve konum dosyasını doğrudan okur (`config.toml` içinde `[[local]]`, API kapalı). Relay gerekmez.
+
+**Host eden kişi:**
+1. PZ'de co-op sunucuyu modla birlikte başlat (*Host → Manage Settings → Mods*, VOIP kapalı).
+2. Botu başlat:
+   ```bash
+   bash bot/start.sh
+   ```
+   Oyun bitince terminalde `Ctrl+C` ile durdur.
+
+**Arkadaşlar:**
+1. Workshop'tan moda abone olur (ya da oyun girişte kendisi indirir).
+2. Discord'da bir kez `/bagla oyun_adi` yazar, oynarken **🧟 Lobi** kanalına girer.
+
+Bot kapalıyken ya da oyun açık değilken kimse taşınmaz, herkes kanallarda serbestçe konuşur.
+
+## Başka sunucular için merkezi bot (isteğe bağlı)
+
+Bot 7/24 açık bir makinede barındırılırsa birden fazla Discord sunucusuna hizmet verebilir; her sunucunun oyunu konumları **relay** ile gönderir. Şu an barındırılmıyor, aşağıdaki adımlar bot sahibinin botu barındırmasından sonra geçerli olur.
 
 1. **Botu davet et:** [PZ Prox Chat davet bağlantısı](https://discord.com/oauth2/authorize?client_id=1578951609029763234&permissions=286262288&scope=bot+applications.commands)
 2. **Discord'da `/kurulum` yaz** (Sunucuyu Yönet yetkisi gerekir). Bot kanalları oluşturur ve bir **relay anahtarı** verir. Anahtar bir kez gösterilir, kaybedersen `/anahtar_yenile`.
@@ -61,7 +81,7 @@ python run.py
 ```
 
 - Python 3.11+ gerekir.
-- API varsayılan olarak `8080` portunda dinler (`PORT` ortam değişkeni de olur). Önüne HTTPS sağlayan bir ters vekil koy, örneğin Caddy: `pz.ornek.com { reverse_proxy localhost:8080 }`.
+- `config.toml` içinde `[api] enabled = true` yap. API varsayılan olarak `127.0.0.1:8080`'de dinler (`PORT` ortam değişkeni de olur). Önüne HTTPS sağlayan bir ters vekil koy, örneğin Caddy: `pz.ornek.com { reverse_proxy localhost:8080 }`. Barındırma hizmeti doğrudan porta bağlanıyorsa `host = "0.0.0.0"` gerekir.
 - Sunucu kayıtları `bot/data/guilds.json` dosyasında tutulur. Relay anahtarlarının yalnızca SHA-256 özeti saklanır.
 - Bot oyunla aynı bilgisayarda çalışıyorsa, o sunucu için `[[local]]` ile relay'siz doğrudan dosya okuma tanımlanabilir (bkz. `config.example.toml`).
 - Discord Developer Portal'da ayrıcalıklı intent gerekmez. Botun "Public Bot" ayarı açık olmalı ki başkaları davet edebilsin.

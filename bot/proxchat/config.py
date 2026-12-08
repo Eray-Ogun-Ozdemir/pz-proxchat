@@ -61,7 +61,7 @@ def load_config(path: Path) -> Config:
     return Config(
         token=token,
         api_enabled=bool(a.get("enabled", True)),
-        api_host=str(a.get("host", "0.0.0.0")),
+        api_host=str(a.get("host", "127.0.0.1")),
         api_port=int(os.environ.get("PORT") or a.get("port", 8080)),
         public_url=str(a.get("public_url", "")).rstrip("/"),
         category_name=c.get("category_name", "Yakınlık Sohbeti"),

@@ -9,7 +9,8 @@ data_file = "data/guilds.json"
 [api]
 # Relay'lerin konum gönderdiği HTTP API.
 enabled = true
-host = "0.0.0.0"
+# Sadece bu bilgisayardan erişim için 127.0.0.1; sunucuda ters vekil arkasında da 127.0.0.1 yeterli.
+host = "127.0.0.1"
 # PORT ortam değişkeni varsa o kullanılır (çoğu barındırma hizmeti verir).
 port = 8080
 # Relay'lerin bağlanacağı herkese açık adres; /kurulum mesajında gösterilir.
